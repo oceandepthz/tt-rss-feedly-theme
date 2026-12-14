@@ -5,6 +5,16 @@
   background-color: transparent;
   box-shadow: none;
 
+  // 狭画面スライドイン・ドロワー時は背景を不透明にし、内部スクロールと左余白を整える
+  .media(0, md, {
+    overflow-y: auto;
+    background-color: @default-bg;
+
+    #feedTree {
+      margin-left: 0;
+    }
+  });
+
   #feedTree {
     margin-left: calc(-1 * @feeds-toggle-width);
 

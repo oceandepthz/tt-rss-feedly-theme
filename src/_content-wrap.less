@@ -288,6 +288,73 @@
     }
   }
 
+  // 現行 tt-rss 本体の狭画面 flex 2行記事行・右端32pxアイコン指定を打ち消し、
+  // feedly 独自の Grid 記事一覧レイアウトを維持する
+  .media(0, md, {
+    .hl,
+    .cdm {
+      font-size: inherit;
+    }
+    .hl div.title a,
+    .cdm .header a.title {
+      font-size: inherit;
+    }
+    .hl .feed a,
+    .hl .author,
+    .hl .updated,
+    .cdm .header .feed,
+    .cdm .header .author,
+    .cdm .header .updated,
+    .cdm .excerpt {
+      font-size: @font-size-small;
+    }
+    .hl,
+    .cdm .header {
+      flex-wrap: nowrap;
+    }
+    .hl > .title,
+    .cdm .header > .titleWrap {
+      flex-basis: auto;
+      order: 0;
+    }
+    .hl > .title,
+    .cdm.expandable:not(.active) .header > .titleWrap {
+      display: block;
+      margin-bottom: 0;
+      padding-bottom: calc(@title-padding);
+      -webkit-line-clamp: unset;
+      line-clamp: unset;
+    }
+    .hl > .right,
+    .cdm .header > .right {
+      margin-left: 0;
+    }
+    #headlines-frame[data-is-vfeed="true"] {
+      .hl,
+      .cdm .header {
+        padding-right: 0;
+      }
+      .hl .icon-feed,
+      .cdm .header .icon-feed {
+        top: auto;
+        right: auto;
+        left: 1px;
+        transform: none;
+      }
+      .hl .icon-feed img.icon,
+      .cdm .header .icon-feed img.icon {
+        width: 16px;
+        height: 16px;
+        border-radius: 0;
+      }
+      .hl .icon-feed i.icon-no-feed,
+      .cdm .header .icon-feed i.icon-no-feed {
+        opacity: 1;
+        font-size: 18px;
+      }
+    }
+  });
+
   // ---------------------------------------------------------------------------
   // shared feed icon and name styles for all layouts
   // ---------------------------------------------------------------------------

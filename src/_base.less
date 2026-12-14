@@ -97,7 +97,23 @@
     width: auto !important;
   }
 });
+// 狭画面（<= 768px）では tt-rss 本体標準のスライドイン・ドロワー方式に統一し、
+// feedly 独自の横スワイプ（scroll-snap / left ずらし）との競合を防ぐ
 .media(0, md, {
+  body.ttrss_index #main {
+    padding-left: 0;
+    overflow-x: hidden;
+    scroll-snap-type: none;
+
+    &::before {
+      display: none;
+    }
+  }
+  #content-wrap {
+    left: 0 !important;
+    width: 100% !important;
+    scroll-snap-align: none;
+  }
   // careful label baseline styling, further extended in _prefs.less
   :is(.dijitDialog, .ttrss_prefs) fieldset > label:first-of-type {
     text-align: left !important;
@@ -195,7 +211,8 @@ body.flat {
     }
   }
 
-  #updates-available {
+  #updates-available,
+  #plugin-updates-available {
     padding-right: 0 !important;
     color: @color-marked !important;
   }
@@ -227,7 +244,7 @@ body.flat {
     flex-direction: column; // for autocomplete
     gap: 4px;
   }
-  #tags_str:empty {
+  #tags_choices:empty {
     display: none;
   }
 

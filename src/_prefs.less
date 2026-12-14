@@ -260,17 +260,25 @@ body.ttrss_prefs {
     padding: 0;
   }
   #feedTree {
-    // allow truncating feed label
+    // 現行 tt-rss 本体の flexbox 行レイアウトと整合させつつ長いフィード名を省略表示する
     .dijitTreeContent {
-      display: inline;
+      display: inline-flex;
+      align-items: center;
+      min-width: 0;
       margin-left: 0;
+      overflow: hidden;
 
       > * {
         vertical-align: top;
       }
+      .dijitTreeLabel {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
     }
-    // my feeds tree row right text
+    // フィード行右側の補足テキスト
     .feedParam {
+      flex-shrink: 0;
       margin-inline: 8px 10px;
       opacity: unit((@fade6 / @fade8));
       font-size: 0.857em;
